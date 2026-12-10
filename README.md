@@ -25,6 +25,8 @@ services:
       - "8555:8000"                      # web UI: http://<server>:8555
     environment:
       - TZ=Europe/Vienna                 # your time zone (show schedules)
+      # - PUID=1000                      # optional: run as this user instead of root
+      # - PGID=1000
     volumes:
       - ./tuneharbor-data:/data          # database, playlists, statistics, recordings
       - /path/to/your/music:/library     # your music library
@@ -35,6 +37,25 @@ docker compose up -d
 ```
 
 Then open `http://<your-server>:8555` in the browser.
+
+### Sign-in
+
+The web UI is protected by a password. On the first start the container prints a one-time setup code to its log:
+
+```
+docker logs tuneharbor
+```
+
+Open the web UI, enter the setup code and choose your password (at least 8 characters). You can change it later under *Settings → Access*; changing it signs out all other devices.
+
+Optional settings (`environment:`):
+
+| Variable | What it does |
+|---|---|
+| `TUNEHARBOR_PASSWORD=…` | Sets the password at every start (instead of the setup code). |
+| `TUNEHARBOR_NO_AUTH=1` | No sign-in at all – only if the server is reachable by nobody else (e.g. behind your own reverse proxy with sign-in). |
+| `PUID=1000` / `PGID=1000` | Runs the server as this user instead of root; `/data` is handed over to this user. |
+| `FORWARDED_ALLOW_IPS=…` | IP of your reverse proxy, so that TuneHarbor sees the real client address (default `127.0.0.1`). |
 
 ### docker run
 
