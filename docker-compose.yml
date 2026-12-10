@@ -7,6 +7,9 @@ services:
       - "8555:8000"            # web UI: http://<server>:8555
     environment:
       - TZ=Europe/Vienna       # your time zone (show schedules)
+      # - PUID=1000            # optional: run as this user instead of root
+      # - PGID=1000
+      # Sign-in: one-time setup code on first start in "docker logs tuneharbor" (see README)
     volumes:
       - ./tuneharbor-data:/data   # database, playlists, statistics, recordings
       - /path/to/your/music:/library   # your music library
